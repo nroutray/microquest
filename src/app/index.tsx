@@ -191,7 +191,8 @@ export default function SpinScreen() {
               {statIcon(quest.stat)} +{quest.statGain} {statLabel(quest.stat)}
             </Text>
             <Text style={styles.metaChip}>{'●'.repeat(quest.tier)} tier {quest.tier}</Text>
-          </View>          <View style={styles.actionRow}>
+          </View>
+          <View style={styles.actionRow}>
             <Button label="Skip" variant="secondary" onPress={handleSkip} style={styles.flexOne} testID="skip-button" />
             <Button label="Complete" onPress={handleComplete} style={styles.flexTwo} testID="complete-button" />
           </View>

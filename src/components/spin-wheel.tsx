@@ -99,7 +99,6 @@ export function SpinWheel({
       </Svg>
 
       <Animated.View
-        pointerEvents="none"
         style={[StyleSheet.absoluteFill, styles.markerLayer, markerStyle]}>
         <View style={[styles.markerTrack, { margin: markerInset }]}>
           <View style={[styles.marker, styles.markerTop]} />
@@ -109,9 +108,7 @@ export function SpinWheel({
         </View>
       </Animated.View>
 
-      <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, styles.center]}>
-        {children}
-      </View>
+      <View style={[StyleSheet.absoluteFill, styles.center]}>{children}</View>
     </View>
   );
 }
@@ -125,6 +122,7 @@ const styles = StyleSheet.create({
   markerLayer: {
     alignItems: 'center',
     justifyContent: 'center',
+    pointerEvents: 'none',
   },
   markerTrack: {
     flex: 1,
@@ -161,5 +159,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 52,
+    pointerEvents: 'box-none',
   },
 });
