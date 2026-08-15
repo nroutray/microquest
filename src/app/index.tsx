@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { SPIN_DURATION_MS, SpinWheel } from '@/components/spin-wheel';
+import { SPIN_DURATION_MS, SpinWheel, SpinningDice } from '@/components/spin-wheel';
 import { Button, Card, Chip, ProgressBar, Screen, StatPill } from '@/components/ui-kit';
 import { CategoryColors, Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { CATEGORIES, STATS, type Quest } from '@/data/quests';
@@ -145,7 +145,7 @@ export default function SpinScreen() {
         <SpinWheel spinning={phase === 'scanning'}>
           {phase === 'scanning' ? (
             <View style={styles.wheelCenter}>
-              <Text style={styles.wheelIcon}>🎲</Text>
+              <SpinningDice />
               <Text style={styles.wheelScan}>SCANNING</Text>
             </View>
           ) : phase === 'idle' ? (
