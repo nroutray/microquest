@@ -173,6 +173,44 @@ Or upload the `.aab` manually in Play Console. Recommended path:
 
 ---
 
+## Shipping to the Apple App Store
+
+The same codebase runs on iOS - no code changes needed. The iOS bundle is verified
+to build, and the app icon is already 1024x1024 with no alpha channel, which Apple
+requires.
+
+What differs from Android:
+
+| | Google Play | Apple App Store |
+| --- | --- | --- |
+| Account cost | US$25 once | US$99 **per year** |
+| Mac required | No | No - EAS builds on macOS in the cloud |
+| Review time | Hours to ~2 days | Usually 1-3 days |
+| Test track | Internal testing | TestFlight |
+
+Steps:
+
+```powershell
+eas build --platform ios --profile production
+eas submit --platform ios
+```
+
+You will be asked to sign in with your Apple ID; EAS creates and stores the
+certificates and provisioning profiles for you.
+
+Notes specific to iOS:
+
+- The bundle identifier is already set to `com.microquest.app` in **app.json**.
+- Local notifications need no extra entitlement, but iOS shows the permission
+  prompt the first time a reminder is scheduled - the app already handles a
+  denied response gracefully.
+- To test before release, use **TestFlight**: `eas submit --platform ios` then
+  invite testers from App Store Connect.
+- Apple's review is stricter than Google's about apps that look unfinished, so
+  ship it with the full quest library and polished screenshots.
+
+---
+
 ## Roadmap after v1
 
 Deliberately excluded from v1 to keep the loop tight:
