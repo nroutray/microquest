@@ -120,7 +120,9 @@ export function SpinWheel({
         </View>
       </Animated.View>
 
-      <View style={[StyleSheet.absoluteFill, styles.center]}>{children}</View>
+      <View style={[StyleSheet.absoluteFill, styles.center, { paddingHorizontal: size * 0.2 }]}>
+        {children}
+      </View>
     </View>
   );
 }
@@ -200,7 +202,6 @@ const styles = StyleSheet.create({
   center: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 52,
     pointerEvents: 'box-none',
   },
 });

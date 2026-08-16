@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type ReactNode, type RefObject } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -18,18 +18,27 @@ export function Screen({
   children,
   scroll = true,
   contentStyle,
+  scrollRef,
 }: {
   children: ReactNode;
   scroll?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
+  scrollRef?: RefObject<ScrollView | null>;
 }) {
-  const inner = <View style={[styles.screenInner, contentStyle]}>{children}</View>;
+  // flex:1 inside a ScrollView content container pins content to the viewport
+  // height, so overflowing children get clipped instead of scrolling.
+  const inner = (
+    <View style={[scroll ? styles.screenInnerScroll : styles.screenInner, contentStyle]}>
+      {children}
+    </View>
+  );
 
   return (
     <View style={styles.screenRoot}>
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
         {scroll ? (
           <ScrollView
+            ref={scrollRef}
             style={styles.scroll}
             contentContainerStyle={styles.scrollContent}
             keyboardShouldPersistTaps="handled"
@@ -209,10 +218,18 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexGrow: 1,
-    paddingBottom: Spacing.six,
+    paddingBottom: Spacing.five,
   },
   screenInner: {
     flex: 1,
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    alignSelf: 'center',
+    paddingHorizontal: Spacing.three,
+    gap: Spacing.three,
+  },
+  screenInnerScroll: {
+    flexGrow: 1,
     width: '100%',
     maxWidth: MaxContentWidth,
     alignSelf: 'center',

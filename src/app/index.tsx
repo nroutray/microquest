@@ -1,6 +1,14 @@
 import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 
 import { SPIN_DURATION_MS, SpinWheel, SpinningDice } from '@/components/spin-wheel';
 import { Button, Card, Chip, ProgressBar, Screen, StatPill } from '@/components/ui-kit';
@@ -39,6 +47,18 @@ export default function SpinScreen() {
   const [quest, setQuest] = useState<Quest | null>(null);
   const [outcome, setOutcome] = useState<QuestOutcome | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrollRef = useRef<ScrollView | null>(null);
+
+  // Bring the quest actions into view so Complete/Skip are never below the fold.
+  useEffect(() => {
+    if (phase !== 'quest' && phase !== 'reward') return;
+    const id = setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 120);
+    return () => clearTimeout(id);
+  }, [phase]);
+
+  // Shrink the wheel on short screens so the action buttons stay reachable.
+  const { height, width } = useWindowDimensions();
+  const wheelSize = Math.max(170, Math.min(260, Math.min(height * 0.3, width - 120)));
 
   useEffect(
     () => () => {
@@ -91,7 +111,7 @@ export default function SpinScreen() {
   const statIcon = (id: string) => STATS.find((s) => s.id === id)?.icon ?? '';
 
   return (
-    <Screen>
+    <Screen scrollRef={scrollRef}>
       <View style={styles.header}>
         <View>
           <Text style={styles.brand}>MICROQUEST</Text>
@@ -142,7 +162,7 @@ export default function SpinScreen() {
         accessibilityLabel="Spin for a quest"
         disabled={phase === 'scanning' || outOfSpins || !hydrated}
         onPress={phase === 'idle' ? handleSpin : undefined}>
-        <SpinWheel spinning={phase === 'scanning'}>
+        <SpinWheel size={wheelSize} spinning={phase === 'scanning'}>
           {phase === 'scanning' ? (
             <View style={styles.wheelCenter}>
               <SpinningDice />

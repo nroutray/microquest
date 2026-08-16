@@ -36,13 +36,13 @@ function AppTabs() {
   const insets = useSafeAreaInsets();
   const { overdueCount } = useTracker();
 
-  // TabSlot's screen uses height:100% + flexGrow, so it needs an ancestor with a
-  // definite height. minHeight:0 lets it shrink and scroll instead of growing
-  // past the viewport and pushing the tab bar off-screen.
+  // TabSlot's ScreenContainer defaults to flexShrink:0, so it grows to fit its
+  // content and pushes/clips everything instead of letting screens scroll.
+  // Overriding it lets the slot shrink to the space left by the tab bar.
   return (
     <Tabs>
       <View style={styles.slot}>
-        <TabSlot />
+        <TabSlot style={styles.slotContainer} />
       </View>
       <TabList style={[styles.tabList, { paddingBottom: Math.max(insets.bottom, 8) }]}>
         <TabTrigger name="spin" href="/" asChild>
@@ -91,6 +91,10 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 0,
     overflow: 'hidden',
+  },
+  slotContainer: {
+    flexShrink: 1,
+    minHeight: 0,
   },
   tabList: {
     flexDirection: 'row',
