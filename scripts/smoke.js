@@ -1,7 +1,7 @@
 const { chromium } = require('playwright-core');
 
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const BASE = 'http://localhost:8099';
+const BASE = process.env.BASE || 'http://localhost:8099';
 
 (async () => {
   const browser = await chromium.launch({ executablePath: EDGE, headless: true });

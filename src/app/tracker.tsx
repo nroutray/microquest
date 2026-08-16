@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Alert, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { DateTimePickerSheet } from '@/components/datetime-picker';
 import { Button, Card, Chip, EmptyState, Screen, ScreenTitle } from '@/components/ui-kit';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { notificationsSupported } from '@/lib/notifications';
@@ -27,7 +28,7 @@ function atClock(hour: number, minute: number, dayOffset = 0): number {
 
 function formatDue(dueAt: number): string {
   const due = new Date(dueAt);
-  const time = due.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  const time = due.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
   const today = new Date();
   const tomorrow = new Date();
   tomorrow.setDate(today.getDate() + 1);
@@ -44,12 +45,15 @@ export default function TrackerScreen() {
 
   const [title, setTitle] = useState('');
   const [presetId, setPresetId] = useState<string | null>('h1');
+  const [customDueAt, setCustomDueAt] = useState<number | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const dueAt = useMemo(() => {
+    if (presetId === 'custom') return customDueAt;
     const preset = PRESETS.find((p) => p.id === presetId);
     return preset ? preset.resolve() : null;
-  }, [presetId]);
+  }, [presetId, customDueAt]);
 
   const handleAdd = async () => {
     if (!title.trim() || saving) return;
@@ -109,7 +113,23 @@ export default function TrackerScreen() {
               onPress={() => setPresetId(preset.id)}
             />
           ))}
+          <Chip
+            label={customDueAt ? `📅 ${formatDue(customDueAt)}` : '📅 Pick date & time'}
+            active={presetId === 'custom'}
+            onPress={() => setPickerOpen(true)}
+          />
         </View>
+
+        <DateTimePickerSheet
+          visible={pickerOpen}
+          initial={customDueAt ?? dueAt}
+          onCancel={() => setPickerOpen(false)}
+          onConfirm={(picked) => {
+            setCustomDueAt(picked);
+            setPresetId('custom');
+            setPickerOpen(false);
+          }}
+        />
 
         {dueAt ? <Text style={styles.dueHint}>Reminder at {formatDue(dueAt)}</Text> : null}
         {!notificationsSupported && dueAt ? (

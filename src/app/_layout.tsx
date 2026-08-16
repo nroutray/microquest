@@ -36,10 +36,14 @@ function AppTabs() {
   const insets = useSafeAreaInsets();
   const { overdueCount } = useTracker();
 
-  // TabList must remain an immediate child of Tabs or the navigator finds no screens.
+  // TabSlot's screen uses height:100% + flexGrow, so it needs an ancestor with a
+  // definite height. minHeight:0 lets it shrink and scroll instead of growing
+  // past the viewport and pushing the tab bar off-screen.
   return (
     <Tabs>
-      <TabSlot />
+      <View style={styles.slot}>
+        <TabSlot />
+      </View>
       <TabList style={[styles.tabList, { paddingBottom: Math.max(insets.bottom, 8) }]}>
         <TabTrigger name="spin" href="/" asChild>
           <TabButton icon="🎲" label="Spin" />
@@ -81,6 +85,12 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: Colors.bg,
+    overflow: 'hidden',
+  },
+  slot: {
+    flex: 1,
+    minHeight: 0,
+    overflow: 'hidden',
   },
   tabList: {
     flexDirection: 'row',

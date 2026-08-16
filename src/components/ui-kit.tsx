@@ -196,13 +196,16 @@ export function EmptyState({ title, body }: { title: string; body: string }) {
 const styles = StyleSheet.create({
   screenRoot: {
     flex: 1,
+    minHeight: 0,
     backgroundColor: Colors.bg,
   },
   safeArea: {
     flex: 1,
+    minHeight: 0,
   },
   scroll: {
     flex: 1,
+    minHeight: 0,
   },
   scrollContent: {
     flexGrow: 1,
